@@ -1,0 +1,11 @@
+#!/bin/rc
+rfork en
+if(! ~ $#* 1) exit usage
+cat /dev/swap
+cat /dev/sysstat
+for(n in 1 2 4) {
+	GOMAXPROCS=$n
+	echo BEGIN $n
+	$1 || exit failed
+	echo END $n
+}
